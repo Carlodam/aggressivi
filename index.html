@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Aggressivi</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#121215">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Aggressivi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<style>
+:root{color-scheme:dark;--nero:#121215;--nero2:#1d1d22;--testo:#f6f3ee;--secondo:#b7b3ac;--bordo:#7d7a83;--rosso:#e0140f;--giallo:#ffd60a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--nero);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--nero);color:var(--testo);font:17px/1.45 Bahnschrift,"Segoe UI",system-ui,sans-serif}
+.via{height:28vh;min-height:150px;background:linear-gradient(105deg,var(--rosso) 50%,var(--giallo) calc(50% + 1px));display:grid;place-items:center}
+.via svg{width:min(62vw,260px)}
+.cordolo{height:16px;background:repeating-linear-gradient(105deg,var(--rosso) 0 34px,#fff 34px 68px)}
+main{max-width:400px;margin:0 auto;padding:30px 24px 40px}
+h1{font-family:Bahnschrift,"DIN Condensed",sans-serif-condensed,"Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-stretch:75%;font-weight:700;font-style:oblique;font-size:46px;line-height:1;text-transform:uppercase;margin:0 0 8px}
+p{margin:0;color:var(--secondo)}
+label{display:block;font-weight:600;margin:24px 0 6px}
+input[type=password],input[type=text]{width:100%;font:inherit;color:inherit;background:var(--nero2);border:2px solid var(--bordo);border-radius:0;padding:12px 14px}
+button{font:inherit;font-weight:600;width:100%;min-height:52px;margin-top:22px;border:0;background:var(--giallo);color:var(--nero);cursor:pointer}
+button:active{background:var(--testo)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--testo);outline-offset:2px}
+.aiuto{font-size:15px;margin-top:8px}
+.spunta{display:flex;align-items:center;gap:10px;font-weight:400;margin:14px 0 0;min-height:30px}
+.spunta input{width:22px;height:22px;accent-color:var(--giallo);margin:0}
+#errore{color:var(--testo);background:var(--rosso);padding:10px 14px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="via" aria-hidden="true"><svg viewBox="0 0 240 120" fill="none" stroke="#121215" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M14 98 78 46l42 30L226 16"/></svg></div>
+<div class="cordolo"></div>
+<main>
+  <h1 id="titolo">Aggressivi</h1>
+  <p id="stato" role="status">Apro la pagina…</p>
+  <form id="accesso" hidden>
+    <input type="text" name="username" value="argo" autocomplete="username" hidden>
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="aiuto" required>
+    <p class="aiuto" id="aiuto">È la stessa di Argo.</p>
+    <label class="spunta"><input type="checkbox" id="vedi"> Mostra la password</label>
+    <label class="spunta"><input type="checkbox" id="ricorda" checked> Ricordami su questo telefono</label>
+    <p id="errore" role="alert" hidden></p>
+    <button id="apri">Apri</button>
+  </form>
+</main>
+<script src="accesso.js"></script>
+</body>
+</html>
